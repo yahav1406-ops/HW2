@@ -1,29 +1,29 @@
-#include "Matrix.h";
-#include "Utilities.h";
+#include "Matrix.h"
+#include "Utilities.h"
 
 
 void swap(int& currentValue, int& tempValue);
 void swap(int*& currentData, int*& tempData);
-void swap(Matrix& first, Matrix& second);
+void swap(Matrix& current, Matrix& temp);
 
-Matrix::Matrix() row(0), col(0), data(nullptr){}
+Matrix::Matrix() : row(0), col(0), data(nullptr){}
 
-Matrix::Matrix(int row, int col, int value) : row(row), col(col), data(nullptr) {
+Matrix::Matrix(const int height, const int width,const int value) : row(height), col(width), data(nullptr) {
    // if(row == 0 && col != 0 || row != 0 && col == 0) -> the matrix will be empty
     if(row != 0 && col != 0) {
-        data = new int[row * col]();
+        data = new int[getSize()]();
         if(value != 0){
-            for(int i = 0; i < row*col; i++){
+            for(int i = 0; i < getSize(); i++){
             data[i] = value;
             }
         }
     }
 }
 
-Matrix::Matrix(const Matrix& other): row(other.row), col(other.col), data(nullptr) {
+Matrix::Matrix(const Matrix& other) : row(other.row), col(other.col), data(nullptr) {
 	if(row != 0 && col != 0) {
-        data = new int[row * col]();
-		for(int i = 0; i < other.row * other.col; i++){
+        data = new int[other.getSize()]();
+		for(int i = 0; i < other.getSize(); i++){
 			data[i] = other.data[i];
 		}
 	}
@@ -33,7 +33,7 @@ Matrix::~Matrix(){
 	delete[] data;
 }
 
-Matrix::Matrix& operator=(const Matrix& other){
+Matrix& Matrix::operator=(const Matrix& other){
 	if(this == &other){
 		return *this;
 	}
@@ -107,7 +107,7 @@ Matrix Matrix::operator-() const{
     }
 
     Matrix minusMatrix(*this);
-    for(int i = 0; i < getSize(); i++){
+    for(int i = 0; i < minusMatrix.getSize(); i++){
         minusMatrix.data[i] = -minusMatrix.data[i];
     }
     return minusMatrix;

@@ -1,9 +1,9 @@
-
+#pragma once
 
 class Matrix{
     public:
         Matrix(); //empty constructor
-        Matrix(int row, int col, int value = 0); //parameters constructor
+        Matrix(int height, int width, int value = 0); //parameters constructor
         Matrix(const Matrix& other); //copy constructor
         ~Matrix(); //destructor
         Matrix& operator=(const Matrix& other); //assigment
@@ -18,7 +18,7 @@ class Matrix{
         int* data;
 
 
-        friend void swap(Matrix& first, Matrix& second);
+        friend void swap(Matrix& current, Matrix& temp);
 };
 
 Matrix operator+(const Matrix& matrix1, const Matrix& matrix2);

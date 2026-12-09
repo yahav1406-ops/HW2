@@ -10,6 +10,7 @@ class Matrix{
         Matrix& operator+=(const Matrix& other);
         Matrix& operator-=(const Matrix& other);
         Matrix operator-() const;
+        int getSize() const;
     private:
         int row;
         int col;

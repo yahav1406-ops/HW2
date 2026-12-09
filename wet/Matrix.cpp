@@ -1,4 +1,5 @@
 #include "Matrix.h";
+#include "Utilities.h";
 
 
 void swap(int& currentValue, int& tempValue);
@@ -59,14 +60,33 @@ void swap(int*& currentData, int*& tempData){
 	tempData = temp;
 }
 
-Matrix Matrix::Matrix operator-() const{
+Matrix& Matrix::operator+=(const Matrix& other){
+    if(row != other.row || col != other.col){ // + is only defined for the same size matrix
+        exitWithError(MatamErrorType::UnmatchedSizes);
+    }
+
+    if(data == nullptr){ //it's enough to check only one matrix
+        return *this;
+    }
+
+    for(int i = 0; i < getSize(); i++){
+        data[i] += other.data[i];
+    }
+    return *this;
+}
+
+Matrix Matrix::operator-() const{
     if(data == nullptr){
         return Matrix(*this);
     }
 
     Matrix minusMatrix(*this);
-    for(int i = 0; i < row*col; i++){
+    for(int i = 0; i < getSize(); i++){
         minusMatrix.data[i] = -minusMatrix.data[i];
     }
     return minusMatrix;
+}
+
+int Matrix::getSize() const{
+    return row * col;
 }

@@ -113,6 +113,25 @@ Matrix Matrix::operator-() const{
     return minusMatrix;
 }
 
+bool operator==(const Matrix& matrix1, const Matrix& matrix2){
+    if(matrix1.row != matrix2.row || matrix1.col != matrix2.col){
+        return false;
+    }
+    if(matrix1.data == nullptr){
+        return true;
+    }
+    for(int i = 0; i < matrix1.getSize(); i++){
+        if(matrix1.data[i] != matrix2.data[i]){
+            return false;
+        }
+    }
+    return true;
+}
+
+bool operator!=(const Matrix& matrix1, const Matrix& matrix2){
+    return !(matrix1 == matrix2);
+}
+
 int Matrix::getSize() const{
     return row * col;
 }

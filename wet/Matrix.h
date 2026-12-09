@@ -10,6 +10,7 @@ class Matrix{
         Matrix& operator+=(const Matrix& other);
         Matrix& operator-=(const Matrix& other);
         Matrix operator-() const;
+        friend bool operator==(const Matrix& matrix1, const Matrix& matrix2);
         int getSize() const;
     private:
         int row;
@@ -22,3 +23,5 @@ class Matrix{
 
 Matrix operator+(const Matrix& matrix1, const Matrix& matrix2);
 Matrix operator-(const Matrix& matrix1, const Matrix& matrix2);
+bool operator==(const Matrix& matrix1, const Matrix& matrix2);
+bool operator!=(const Matrix& matrix1, const Matrix& matrix2);

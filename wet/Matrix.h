@@ -2,12 +2,14 @@
 
 class Matrix{
     public:
-        Matrix();
-        Matrix(int row, int col, int value = 0);
-        Matrix(const Matrix& other);
-        ~Matrix();
-
-        Matrix& operator=(const Matrix& other);
+        Matrix(); //empty constructor
+        Matrix(int row, int col, int value = 0); //parameters constructor
+        Matrix(const Matrix& other); //copy constructor
+        ~Matrix(); //destructor
+        Matrix& operator=(const Matrix& other); //assigment
+        Matrix& operator+=(const Matrix& other);
+        Matrix& operator-=(const Matrix& other);
+        Matrix operator-() const;
     private:
         int row;
         int col;
@@ -16,3 +18,6 @@ class Matrix{
 
         friend void swap(Matrix& first, Matrix& second);
 };
+
+Matrix operator+(const Matrix& matrix1, const Matrix& matrix2);
+Matrix operator-(const Matrix& matrix1, const Matrix& matrix2);

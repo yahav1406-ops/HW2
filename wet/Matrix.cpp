@@ -1,0 +1,60 @@
+#include "Matrix.h";
+
+
+void swap(int& currentValue, int& tempValue);
+void swap(int*& currentData, int*& tempData);
+void swap(Matrix& first, Matrix& second);
+
+Matrix::Matrix() row(0), col(0), data(nullptr){}
+
+Matrix::Matrix(int row, int col, int value) : row(row), col(col), data(nullptr) {
+   // if(row == 0 && col != 0 || row != 0 && col == 0) -> the matrix will be empty
+    if(row != 0 && col != 0) {
+        data = new int[row * col]();
+        if(value != 0){
+            for(int i = 0; i < row*col; i++){
+            data[i] = value;
+            }
+        }
+    }
+}
+
+Matrix::Matrix(const Matrix& other): row(other.row), col(other.col), data(nullptr) {
+	if(row != 0 && col != 0) {
+        data = new int[row * col]();
+		for(int i = 0; i < other.row * other.col; i++){
+			data[i] = other.data[i];
+		}
+	}
+}
+
+Matrix::~Matrix(){
+	delete[] data;
+}
+
+Matrix::Matrix& operator=(const Matrix& other){
+	if(this == &other){
+		return *this;
+	}
+	Matrix temp(other);
+	swap(*this, temp);
+	return *this;
+}
+
+void swap(Matrix& current, Matrix& temp){
+	swap(current.row, temp.row);
+	swap(current.col, temp.col);
+	swap(current.data, temp.data);
+}
+
+void swap(int& currentValue, int& tempValue){
+	int temp = currentValue;
+	currentValue = tempValue;
+	tempValue = temp;
+}
+
+void swap(int*& currentData, int*& tempData){
+	int* temp = currentData;
+	currentData = tempData;
+	tempData = temp;
+}

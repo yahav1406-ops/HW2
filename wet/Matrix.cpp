@@ -58,3 +58,15 @@ void swap(int*& currentData, int*& tempData){
 	currentData = tempData;
 	tempData = temp;
 }
+
+Matrix Matrix::Matrix operator-() const{
+    if(data == nullptr){
+        return Matrix(*this);
+    }
+
+    Matrix minusMatrix(*this);
+    for(int i = 0; i < row*col; i++){
+        minusMatrix.data[i] = -minusMatrix.data[i];
+    }
+    return minusMatrix;
+}

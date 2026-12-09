@@ -75,6 +75,32 @@ Matrix& Matrix::operator+=(const Matrix& other){
     return *this;
 }
 
+Matrix operator+(const Matrix& matrix1, const Matrix& matrix2){
+    Matrix temp(matrix1);
+    return temp += matrix2;
+}
+
+Matrix& Matrix::operator-=(const Matrix& other){
+    if(row != other.row || col != other.col){ // - is only defined for the same size matrix
+        exitWithError(MatamErrorType::UnmatchedSizes);
+    }
+
+    if(data == nullptr){ //it's enough to check only one matrix
+        return *this;
+    }
+
+    for(int i = 0; i < getSize(); i++){
+        data[i] -= other.data[i];
+    }
+
+    return *this;
+}
+
+Matrix operator-(const Matrix& matrix1, const Matrix& matrix2){
+    Matrix temp(matrix1);
+    return temp -= matrix2;
+}
+
 Matrix Matrix::operator-() const{
     if(data == nullptr){
         return Matrix(*this);

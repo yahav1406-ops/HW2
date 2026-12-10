@@ -1,4 +1,5 @@
 #pragma once
+#include <iostream>
 
 class Matrix{
     public:
@@ -10,14 +11,20 @@ class Matrix{
         Matrix& operator+=(const Matrix& other);
         Matrix& operator-=(const Matrix& other);
         Matrix operator-() const;
+        Matrix& operator*=(const Matrix& other);
+        Matrix& operator*=(int scalar);
+        int& operator()(int row, int col);
+        int operator()(int row, int col) const;
         friend bool operator==(const Matrix& matrix1, const Matrix& matrix2);
-        int getSize() const;
+        friend std::ostream& operator<<(std::ostream& os, const Matrix& matrix);
+        static double CalcFrobeniusNorm (const Matrix& matrix);
+        Matrix rotateClockwise() const;
+        Matrix rotateCounterClockwise() const;
     private:
         int row;
         int col;
         int* data;
-
-
+        int getSize() const;
         friend void swap(Matrix& current, Matrix& temp);
 };
 
@@ -25,3 +32,6 @@ Matrix operator+(const Matrix& matrix1, const Matrix& matrix2);
 Matrix operator-(const Matrix& matrix1, const Matrix& matrix2);
 bool operator==(const Matrix& matrix1, const Matrix& matrix2);
 bool operator!=(const Matrix& matrix1, const Matrix& matrix2);
+Matrix operator*(const Matrix& matrix1, const Matrix& matrix2);
+Matrix operator*(const Matrix& matrix, int scalar);
+Matrix operator*(int scalar, const Matrix& matrix);

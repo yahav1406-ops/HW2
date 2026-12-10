@@ -1,4 +1,5 @@
 #include "Matrix.h"
+#include <cmath>
 #include "Utilities.h"
 
 
@@ -112,6 +113,49 @@ Matrix Matrix::operator-() const{
     }
     return minusMatrix;
 }
+Matrix& Matrix::operator*=(const Matrix& other) {
+    //checking if multiplication is possible: for A * B col(A) has to equal row(B)
+    if (col != other.row) {
+        exitWithError(MatamErrorType::UnmatchedSizes);
+    }
+    Matrix product(row, other.col);
+    //Matrices are multiplied row by column,like so:
+    for (int i = 0; i < row; i++) {
+        for (int j = 0; j < other.col; j++) {
+            int sum = 0;
+            for (int k = 0; k < col; k++) {
+                sum += data[i * col + k] * other.data[k * other.col + j];
+            }
+            product.data[i * other.col + j] = sum;
+        }
+    }
+
+    swap(*this, product);
+    return *this;
+}
+
+Matrix& Matrix::operator*=(int scalar) {
+    int size = getSize();
+    for (int i = 0; i < size; i++) {
+        data[i] *= scalar;
+    }
+    return *this;
+}
+Matrix operator*(const Matrix& matrix1, const Matrix& matrix2) {
+    Matrix productMatrix(matrix1);
+    productMatrix *= matrix2;
+    return productMatrix;
+}
+
+Matrix operator*(const Matrix& matrix, int scalar) {
+    Matrix temp(matrix);
+    temp *= scalar;
+    return temp;
+}
+// this is the same as the one before but reversing the operands, so naturally it does the same exact thing :)
+Matrix operator*(int scalar, const Matrix& matrix) {
+    return matrix * scalar;
+}
 
 bool operator==(const Matrix& matrix1, const Matrix& matrix2){
     if(matrix1.row != matrix2.row || matrix1.col != matrix2.col){
@@ -134,4 +178,56 @@ bool operator!=(const Matrix& matrix1, const Matrix& matrix2){
 
 int Matrix::getSize() const{
     return row * col;
+}
+
+int& Matrix::operator()(int r, int c) {
+    if (r < 0 || r >= row || c < 0 || c >= col) {
+        exitWithError(MatamErrorType::OutOfBounds);
+    }
+    return data[r * col + c];
+}
+
+int Matrix::operator()(int r, int c) const {
+    if (r < 0 || r >= row || c < 0 || c >= col) {
+        exitWithError(MatamErrorType::OutOfBounds);
+    }
+    return data[r * col + c];
+}
+
+Matrix Matrix::rotateClockwise() const {
+        Matrix rotated(col, row);
+        for (int i = 0; i < row; i++) {
+            for (int j = 0; j < col; j++) {
+                rotated.data[j * row + (row - 1 - i)] = data[i * col + j];
+            }
+        }
+        return rotated;
+}
+// We could rotate counterclockwise, but this is more fun :)
+Matrix Matrix::rotateCounterClockwise() const {
+    return rotateClockwise().rotateClockwise().rotateClockwise();
+}
+
+double Matrix::CalcFrobeniusNorm(const Matrix& matrix) {
+    int size = matrix.getSize();
+    double sum = 0;
+    for(int i = 0; i < size; i++) {
+        double val = matrix.data[i];
+        sum += val * val;
+    }
+    return std::sqrt(sum);
+}
+
+std::ostream& operator<<(std::ostream& os, const Matrix& matrix) {
+    if (matrix.getSize() == 0) {
+        return os;
+    }
+    for (int i = 0; i < matrix.row; ++i) {
+        os << "|";
+        for (int j = 0; j < matrix.col; ++j) {
+            os << matrix(i, j) << "|";
+        }
+        os << std::endl;
+    }
+    return os;
 }

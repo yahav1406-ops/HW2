@@ -1,5 +1,3 @@
-
-
 #include <string>
 #include <iostream>
 
@@ -128,3 +126,4 @@ bool testMataMvidia(std::ostream& out) {
 
     return true;
 }
+

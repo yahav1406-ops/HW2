@@ -5,11 +5,11 @@
 
 void swap(int& currentValue, int& tempValue);
 void swap(int*& currentData, int*& tempData);
-void swap(Matrix& current, Matrix& temp);
+
 
 Matrix::Matrix() : row(0), col(0), data(nullptr){}
 
-Matrix::Matrix(const int height, const int width,const int value) : row(height), col(width), data(nullptr) {
+Matrix::Matrix(const int r, const int c,const int value) : row(r), col(c), data(nullptr) {
    // if(row == 0 && col != 0 || row != 0 && col == 0) -> the matrix will be empty
     if(row != 0 && col != 0) {
         data = new int[getSize()]();
@@ -113,6 +113,7 @@ Matrix Matrix::operator-() const{
     }
     return minusMatrix;
 }
+
 Matrix& Matrix::operator*=(const Matrix& other) {
     //checking if multiplication is possible: for A * B col(A) has to equal row(B)
     if (col != other.row) {
@@ -141,6 +142,7 @@ Matrix& Matrix::operator*=(int scalar) {
     }
     return *this;
 }
+
 Matrix operator*(const Matrix& matrix1, const Matrix& matrix2) {
     Matrix productMatrix(matrix1);
     productMatrix *= matrix2;
@@ -152,6 +154,7 @@ Matrix operator*(const Matrix& matrix, int scalar) {
     temp *= scalar;
     return temp;
 }
+
 // this is the same as the one before but reversing the operands, so naturally it does the same exact thing :)
 Matrix operator*(int scalar, const Matrix& matrix) {
     return matrix * scalar;
@@ -164,7 +167,8 @@ bool operator==(const Matrix& matrix1, const Matrix& matrix2){
     if(matrix1.data == nullptr){
         return true;
     }
-    for(int i = 0; i < matrix1.getSize(); i++){
+    int size = matrix1.getSize();
+    for(int i = 0; i < size; i++){
         if(matrix1.data[i] != matrix2.data[i]){
             return false;
         }
@@ -187,7 +191,7 @@ int& Matrix::operator()(int r, int c) {
     return data[r * col + c];
 }
 
-int Matrix::operator()(int r, int c) const {
+const int& Matrix::operator()(int r, int c) const {
     if (r < 0 || r >= row || c < 0 || c >= col) {
         exitWithError(MatamErrorType::OutOfBounds);
     }
@@ -203,6 +207,7 @@ Matrix Matrix::rotateClockwise() const {
         }
         return rotated;
 }
+
 // We could rotate counterclockwise, but this is more fun :)
 Matrix Matrix::rotateCounterClockwise() const {
     return rotateClockwise().rotateClockwise().rotateClockwise();
@@ -230,4 +235,70 @@ std::ostream& operator<<(std::ostream& os, const Matrix& matrix) {
         os << std::endl;
     }
     return os;
+}
+
+Matrix Matrix::transpose() const {
+    if (data == nullptr) {
+        return Matrix(*this);
+    }
+
+    Matrix result(col,row);
+    for (int i = 0; i < row; i++) {
+        for (int j = 0; j < col; j++) {
+            result.data[j * result.col + i] = data[ i * col + j]; //result(j,i) = (*this)(i,j);
+        }
+    }
+    return result;
+}
+
+int Matrix::CalcDeterminant(const Matrix& matrix) {
+    if (matrix.row != matrix.col) {
+        exitWithError(MatamErrorType::NotSquareMatrix);
+    }
+    if (matrix.getSize() == 0) {
+        return 0;
+    }
+    if (matrix.getSize() == 1) {
+        return matrix(0, 0);
+    }
+    return matrix.RecursionDeterminant();
+}
+
+int Matrix::RecursionDeterminant() const{
+    if (row ==  2 && col == 2) {
+        return ((data[0] * data[3]) - (data[1] * data[2]));
+    }
+    int sum = 0;
+    for (int j = 0; j < col; j++) {
+        int coefficient = (j % 2 == 0) ? 1 : -1;
+        sum+= coefficient * data[j] * minorijMatrix(0,j).RecursionDeterminant();
+    }
+    return sum;
+}
+
+/** @minorijMatrix - create a minor matrix by removing row r and column c.
+ *
+ *@param r - index of the row to remove (0 <= r < this->row).
+ *@param c - index of the column to remove (0 <= c < this->col).
+ *@return a new matrix that doesn't include row r and column c.
+ *@pre matrix(*this) doesn't have a negative int in this->row and this->col .
+ */
+Matrix Matrix::minorijMatrix(int r, int c) const{
+    if (c >= col || r < 0 || c < 0) {
+        exitWithError(MatamErrorType::OutOfBounds);
+    }
+    if (data == nullptr) {
+        return Matrix(*this);
+    }
+    Matrix result(row - 1, col - 1);
+    int resultCell = 0;
+    for (int i = 0; i < row; i++) {
+        for (int j = 0; j < col; j++) {
+            if (i != r && j != c) {
+                result.data[resultCell] = data[i * col + j];
+                resultCell++;
+            }
+        }
+    }
+    return result;
 }

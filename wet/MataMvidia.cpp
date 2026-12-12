@@ -1,13 +1,17 @@
 #include "MataMvidia.h"
 #include "Utilities.h"
+#include "Matrix.h"
+
 static void swap(int& currentValue, int& tempValue);
 static void swap(std::string& currentValue, std::string& tempValue);
 static void swap(Matrix*& currentFrames, Matrix*& tempFrames);
 void swap(MataMvidia& current, MataMvidia& temp);
 
-MataMvidia::MataMvidia(const std::string& FilmName, const std::string& creatorName,
+MataMvidia::MataMvidia() :  length(0), filmName(""), creatorName(""), frames(nullptr){}
+
+MataMvidia::MataMvidia(const std::string& filmName, const std::string& creatorName,
                        const Matrix* inputFrames, int length)
-    : length(length), FilmName(FilmName), creatorName(creatorName), frames(nullptr) {
+    : length(length), filmName(filmName), creatorName(creatorName), frames(nullptr) {
     if (length > 0) {
         frames = new Matrix[length];
         for (int i = 0; i < length; i++) {
@@ -15,6 +19,7 @@ MataMvidia::MataMvidia(const std::string& FilmName, const std::string& creatorNa
         }
     }
 }
+
 MataMvidia::~MataMvidia() {
     delete[] frames;
 }
@@ -29,7 +34,7 @@ MataMvidia& MataMvidia::operator=(const MataMvidia& other) {
 }
 
 MataMvidia::MataMvidia(const MataMvidia& other)
-    : length(other.length), FilmName(other.FilmName), creatorName(other.creatorName), frames(nullptr) {
+    : length(other.length), filmName(other.filmName), creatorName(other.creatorName), frames(nullptr) {
     if (length > 0) {
         frames = new Matrix[length];
         for (int i = 0; i < length; i++) {
@@ -37,9 +42,10 @@ MataMvidia::MataMvidia(const MataMvidia& other)
         }
     }
 }
+
 void swap(MataMvidia& current, MataMvidia& temp) {
     ::swap(current.length, temp.length);
-    ::swap(current.FilmName, temp.FilmName);
+    ::swap(current.filmName, temp.filmName);
     ::swap(current.creatorName, temp.creatorName);
     ::swap(current.frames, temp.frames);
 }
@@ -92,4 +98,37 @@ MataMvidia& MataMvidia::operator+=(const MataMvidia& other) {
     frames = newFrames;
     length = newLength;
     return *this;
+}
+
+MataMvidia& MataMvidia::operator+=(const Matrix& other) {
+    if (other.getSize() == 0) {
+        return *this;
+    }
+
+    Matrix* newFrames = new Matrix[length + 1];
+    for (int i = 0; i < length; i++) {
+        newFrames[i] = frames[i];
+    }
+    newFrames[length] = other;
+    delete[] frames;
+    frames = newFrames;
+    length++;
+    return *this;
+}
+
+MataMvidia operator+(const MataMvidia& left, const MataMvidia& right) {
+    MataMvidia temp(left);
+    return temp += right;
+}
+
+std::ostream& operator<<(std::ostream& os, const MataMvidia& movie) {
+    os << "Movie Name: " << movie.filmName << std::endl;
+    os << "Author: " << movie.creatorName << std::endl;
+    os << std::endl;
+    for (int i = 0; i < movie.length; i++) {
+        os << "Frame " << i << ":" << std::endl;
+        os << movie.frames[i] << std::endl;
+    }
+    os << "-----End of Movie-----" << std::endl;
+    return os;
 }

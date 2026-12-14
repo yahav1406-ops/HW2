@@ -5,7 +5,6 @@
 
 class MataMvidia {
     public:
-    MataMvidia();
     MataMvidia(const std::string& FilmName, const std::string& creatorName,
                    const Matrix* frames, int length);
     MataMvidia(const MataMvidia& other);

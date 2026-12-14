@@ -6,8 +6,6 @@ static void swap(int& currentValue, int& tempValue);
 static void swap(std::string& currentValue, std::string& tempValue);
 static void swap(Matrix*& currentFrames, Matrix*& tempFrames);
 
-MataMvidia::MataMvidia() :  length(0), filmName(""), creatorName(""), frames(nullptr){}
-
 MataMvidia::MataMvidia(const std::string& filmName, const std::string& creatorName,
                        const Matrix* inputFrames, int length)
     : length(length), filmName(filmName), creatorName(creatorName), frames(nullptr) {

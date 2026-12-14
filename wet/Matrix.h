@@ -21,13 +21,13 @@ class Matrix{
         Matrix rotateClockwise() const;
         Matrix rotateCounterClockwise() const;
         Matrix transpose() const;
-        int getSize() const;
         static int CalcDeterminant(const Matrix& matrix);
     private:
         int row;
         int col;
         int* data;
-        friend void swap(Matrix& current, Matrix& temp);
+        int getSize() const;
+        void swap(Matrix& other);
         Matrix minorijMatrix(int r, int c) const;
         int RecursionDeterminant() const;
 };

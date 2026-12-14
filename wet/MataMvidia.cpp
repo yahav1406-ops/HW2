@@ -5,7 +5,6 @@
 static void swap(int& currentValue, int& tempValue);
 static void swap(std::string& currentValue, std::string& tempValue);
 static void swap(Matrix*& currentFrames, Matrix*& tempFrames);
-void swap(MataMvidia& current, MataMvidia& temp);
 
 MataMvidia::MataMvidia() :  length(0), filmName(""), creatorName(""), frames(nullptr){}
 
@@ -29,7 +28,7 @@ MataMvidia& MataMvidia::operator=(const MataMvidia& other) {
         return *this;
     }
     MataMvidia temp(other);
-    swap(*this, temp);
+    swap(temp);
     return *this;
 }
 
@@ -43,11 +42,11 @@ MataMvidia::MataMvidia(const MataMvidia& other)
     }
 }
 
-void swap(MataMvidia& current, MataMvidia& temp) {
-    ::swap(current.length, temp.length);
-    ::swap(current.filmName, temp.filmName);
-    ::swap(current.creatorName, temp.creatorName);
-    ::swap(current.frames, temp.frames);
+void MataMvidia::swap(MataMvidia& other) {
+    ::swap(length, other.length);
+    ::swap(filmName, other.filmName);
+    ::swap(creatorName, other.creatorName);
+    ::swap(frames, other.frames);
 }
 
 static void swap(int& currentValue, int& tempValue) {
@@ -101,10 +100,6 @@ MataMvidia& MataMvidia::operator+=(const MataMvidia& other) {
 }
 
 MataMvidia& MataMvidia::operator+=(const Matrix& other) {
-    if (other.getSize() == 0) {
-        return *this;
-    }
-
     Matrix* newFrames = new Matrix[length + 1];
     for (int i = 0; i < length; i++) {
         newFrames[i] = frames[i];

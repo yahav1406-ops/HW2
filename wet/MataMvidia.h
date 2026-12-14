@@ -21,7 +21,7 @@ class MataMvidia {
     std::string filmName;
     std::string creatorName;
     Matrix* frames;
-    friend void swap(MataMvidia& current, MataMvidia& temp);
+    void swap(MataMvidia& other);
 };
 
 MataMvidia operator+(const MataMvidia& left, const MataMvidia& right);

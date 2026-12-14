@@ -3,8 +3,8 @@
 #include "Utilities.h"
 
 
-void swap(int& currentValue, int& tempValue);
-void swap(int*& currentData, int*& tempData);
+static void swap(int& currentValue, int& tempValue);
+static void swap(int*& currentData, int*& tempData);
 
 
 Matrix::Matrix() : row(0), col(0), data(nullptr){}
@@ -39,26 +39,26 @@ Matrix& Matrix::operator=(const Matrix& other){
 		return *this;
 	}
 	Matrix temp(other);
-	swap(*this, temp);
+	swap(temp);
 	return *this;
 }
 
-void swap(Matrix& current, Matrix& temp){
-	swap(current.row, temp.row);
-	swap(current.col, temp.col);
-	swap(current.data, temp.data);
+void Matrix::swap(Matrix& other) {
+    ::swap(row, other.row);
+    ::swap(col, other.col);
+    ::swap(data, other.data);
 }
 
-void swap(int& currentValue, int& tempValue){
-	int temp = currentValue;
-	currentValue = tempValue;
-	tempValue = temp;
+static void swap(int& currentValue, int& tempValue) {
+    int temp = currentValue;
+    currentValue = tempValue;
+    tempValue = temp;
 }
 
-void swap(int*& currentData, int*& tempData){
-	int* temp = currentData;
-	currentData = tempData;
-	tempData = temp;
+static void swap(int*& currentData, int*& tempData) {
+    int* temp = currentData;
+    currentData = tempData;
+    tempData = temp;
 }
 
 Matrix& Matrix::operator+=(const Matrix& other){
@@ -131,7 +131,7 @@ Matrix& Matrix::operator*=(const Matrix& other) {
         }
     }
 
-    swap(*this, product);
+    swap(product);
     return *this;
 }
 
@@ -284,7 +284,7 @@ int Matrix::RecursionDeterminant() const{
  *@pre matrix(*this) doesn't have a negative int in this->row and this->col .
  */
 Matrix Matrix::minorijMatrix(int r, int c) const{
-    if (c >= col || r < 0 || c < 0) {
+    if (c >= col || r < 0 || c < 0 || r >= row) {
         exitWithError(MatamErrorType::OutOfBounds);
     }
     if (data == nullptr) {
